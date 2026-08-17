@@ -1,0 +1,99 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 6b80b2dfd4f17199adfa02d3dab7b4c0.dir
+      size: 290525365
+      nfiles: 1223
+    - path: src/prepare.py
+      hash: md5
+      md5: e38b011dffd301a56050d9b303e83a5e
+      size: 2629
+  transform:
+    cmd: python src/transform.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: a9c1b99b836bfc405aac2c728e0f15bf.dir
+      size: 39409119
+      nfiles: 1187
+    - path: src/transform.py
+      hash: md5
+      md5: e75620cdee86309d3e07b7c7e3d7d912
+      size: 806
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/train
+      hash: md5
+      md5: 5f82d8d61e424353132c2d621e9d7489.dir
+      size: 31335791
+      nfiles: 940
+    - path: data/processed_v2
+      hash: md5
+      md5: f1d7bc33d8764a9c4fadbe318546b5b0.dir
+      size: 70521501
+      nfiles: 2120
+    - path: params.yaml
+      hash: md5
+      md5: 23cb89fe265e0b76c0858f8aa1c0e41a
+      size: 186
+    - path: src/features.py
+      hash: md5
+      md5: 3b2ce27c920e97ee95e38088837d844c
+      size: 430
+    - path: src/train.py
+      hash: md5
+      md5: 6fe05f8e10394fcafd8c0fbc5f89a608
+      size: 331
+    - path: src/train_cnn.py
+      hash: md5
+      md5: a595e3302fa0b01c75b6b85e858767cf
+      size: 2409
+    - path: src/train_mlp.py
+      hash: md5
+      md5: 418c71c0632b670fea335009b5e45c5f
+      size: 1646
+    - path: src/train_svm.py
+      hash: md5
+      md5: 351a93df01471ba739cf8a9e76fe319d
+      size: 735
+    outs:
+    - path: models
+      hash: md5
+      md5: 0e58ffb27dc512a8607f402a9875e8ed.dir
+      size: 16406777
+      nfiles: 2
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed_v2
+      hash: md5
+      md5: f1d7bc33d8764a9c4fadbe318546b5b0.dir
+      size: 70521501
+      nfiles: 2120
+    - path: models
+      hash: md5
+      md5: 0e58ffb27dc512a8607f402a9875e8ed.dir
+      size: 16406777
+      nfiles: 2
+    - path: params.yaml
+      hash: md5
+      md5: 23cb89fe265e0b76c0858f8aa1c0e41a
+      size: 186
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1b48240fe7eb2e712aaa95bbcf47f48a
+      size: 3768
+    outs:
+    - path: metrics/metrics.csv
+      hash: md5
+      md5: 8f4ed80bab28d5f40b84df4318b32419
+      size: 192
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 4977275def0e0253200fac80e3962815
+      size: 206

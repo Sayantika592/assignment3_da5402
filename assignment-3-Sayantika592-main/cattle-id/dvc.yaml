@@ -1,0 +1,41 @@
+stages:
+
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - src/prepare.py
+    - data/raw
+
+  transform:
+    cmd: python src/transform.py
+    deps:
+    - src/transform.py
+    - data/processed
+
+  train:
+    cmd: python src/train.py
+    deps:
+    - src/train.py
+    - src/features.py
+    - src/train_svm.py
+    - src/train_mlp.py
+    - src/train_cnn.py
+    - data/processed/train
+    - data/processed_v2
+    - params.yaml
+    outs:
+    - models
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - data/processed_v2
+    - models
+    - params.yaml
+    - src/evaluate.py
+    metrics:
+    - metrics/metrics.json:
+        cache: false
+    plots:
+    - metrics/metrics.csv:
+        cache: false

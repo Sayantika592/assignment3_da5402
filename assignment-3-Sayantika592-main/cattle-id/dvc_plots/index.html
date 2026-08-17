@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>DVC Plot</title>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.18.2"></script>
+    
+    <style>
+        table {
+            border-spacing: 15px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id = "metrics_metrics_csv">
+        <script type = "text/javascript">
+            var spec = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": [{"model": "svm", "accuracy": "0.25984251968503935", "macro_precision": "0.12482352941176471", "macro_recall": "0.1319023569023569", "macro_f1": "0.123956969391752", "micro_f1": "0.25984251968503935", "weighted_f1": "0.22558299484009858", "step": 0, "rev": "HEAD~2"}, {"model": "mlp", "accuracy": "0.41732283464566927", "macro_precision": "0.299746109088313", "macro_recall": "0.28833934583934584", "macro_f1": "0.2892618471359921", "micro_f1": "0.41732283464566927", "weighted_f1": "0.4118123125275445", "step": 0, "rev": "HEAD~1"}, {"model": "cnn", "accuracy": "0.6062992125984252", "macro_precision": "0.4612408424908425", "macro_recall": "0.44230278980278986", "macro_f1": "0.4414173110187772", "micro_f1": "0.6062992125984252", "weighted_f1": "0.599486688840623", "step": 0, "rev": "HEAD"}]}, "title": {"text": "metrics/metrics.csv", "anchor": "middle"}, "width": 300, "height": 300, "params": [{"name": "smooth", "value": 0.001, "bind": {"input": "range", "min": 0.001, "max": 1, "step": 0.001}}], "encoding": {"x": {"field": "step", "type": "quantitative", "title": "step"}, "color": {"field": "rev", "scale": {"domain": ["HEAD~2", "HEAD~1", "HEAD"], "range": ["#945dd6", "#13adc7", "#f46837"]}}, "strokeDash": {}}, "layer": [{"layer": [{"params": [{"name": "grid", "select": "interval", "bind": "scales"}], "mark": "line"}, {"transform": [{"filter": {"param": "hover", "empty": false}}], "mark": "point"}], "encoding": {"y": {"field": "weighted_f1", "type": "quantitative", "title": "weighted_f1", "scale": {"zero": false}}, "color": {"field": "rev", "type": "nominal"}}, "transform": [{"loess": "weighted_f1", "on": "step", "groupby": ["rev"], "bandwidth": {"signal": "smooth"}}]}, {"mark": {"type": "line", "opacity": 0.2}, "encoding": {"x": {"field": "step", "type": "quantitative", "title": "step"}, "y": {"field": "weighted_f1", "type": "quantitative", "title": "weighted_f1", "scale": {"zero": false}}, "color": {"field": "rev", "type": "nominal"}}}, {"mark": {"type": "circle", "size": 10}, "encoding": {"x": {"aggregate": "max", "field": "step", "type": "quantitative", "title": "step"}, "y": {"aggregate": {"argmax": "step"}, "field": "weighted_f1", "type": "quantitative", "title": "weighted_f1", "scale": {"zero": false}}, "color": {"field": "rev", "type": "nominal"}}}, {"transform": [{"calculate": "datum.rev", "as": "pivot_field"}, {"pivot": "pivot_field", "op": "mean", "value": "weighted_f1", "groupby": ["step"]}], "mark": {"type": "rule", "tooltip": {"content": "data"}, "stroke": "grey"}, "encoding": {"opacity": {"condition": {"value": 0.3, "param": "hover", "empty": false}, "value": 0}}, "params": [{"name": "hover", "select": {"type": "point", "fields": ["step"], "nearest": true, "on": "mouseover", "clear": "mouseout"}}]}]};
+            vegaEmbed('#metrics_metrics_csv', spec);
+        </script>
+    </div>
+    
+</body>
+</html>
